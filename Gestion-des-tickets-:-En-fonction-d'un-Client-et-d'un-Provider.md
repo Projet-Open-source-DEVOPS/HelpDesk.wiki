@@ -47,7 +47,7 @@ def datatables_ticket_list(request, query):
     result = query.get_datatables_context(**request.query_params)
     return JsonResponse(result, status=status.HTTP_200_OK)
 ```
-Cette fonction est appellée par la page en ajax afin de récupérer tout les tickets de la base de données. Notez que j'ai rajouer un @user_connected_required
+Cette fonction est appellée par la page en ajax afin de récupérer tout les tickets de la base de données. Notez que j'ai rajouer un ```@user_connected_required```
 On va a présent ajouter une notion de filtrage, car par défault tout les tickets sont renvoyés
 
 ```python
@@ -79,6 +79,43 @@ def datatables_ticket_list(request, query):
     
     return JsonResponse({'data' :serializer.data }, status=status.HTTP_200_OK, safe=False)
 ```
-A présent les tickets sont filtrés. On commence par récupérer les permissions de l'utilisateur, et en fonction de celle qui l'a, on lui montre ou non certains tickets grâce à la variable "ticket_filter".
+A présent les tickets sont filtrés. On commence par récupérer les permissions de l'utilisateur, et en fonction de celle qui l'a, on lui montre ou non certains tickets grâce à la variable ```ticket_filter```.
 
 **Nous avons donc maintenant un système avec des entités qui ont le droit ou non d'accèder à certains tickets grâce à ces changements.**
+
+## Assigner un ticket à son créateur
+Dans l'application de base, lorsqu'un utilisateur crée un ticket, celui çi est stocké de manière anonyme.
+La seule façon pour ce dernier de retrouver son ticket est de noté l'ID du ticket qui a été généré.
+
+### Stockage de l'id dans la base de données
+Il a fallu donc en premier lieu ajouter une persistance sur cette donnée. Nous avons commencé par étendre le modèle ```Ticket``` afin qu'il puisse avoir un nouveau champ : **owner_id**
+
+```python
+class Ticket(models.Model):
+    [...]
+    owner = models.ForeignKey(
+            settings.AUTH_USER_MODEL,
+            on_delete=models.CASCADE,
+            related_name='owner',
+            blank=True,
+            null=True,
+            verbose_name=_('Owner'),
+        )
+```
+### Assignation du ticket à l'utilisateur lors de la création
+
+A présent, lorsque l'utilisateur créer son ticket, il faut qu'on puisse ajouter dans la base de donnée la bonne valeur à **owner_id**
+
+La classe ```PublicTicketForm(AbstractTicketForm):``` est l'intermédiaire entre le formulaire et la base de données.
+On agit donc au niveau du controlleur.
+```python
+def save(self, user):
+        """
+        Writes and returns a Ticket() object
+        """
+        owner_id = user.id if user.is_authenticated else None
+        ticket, queue = self._create_ticket(owner_id=owner_id)
+```
+Ici l'on peut récupérer facilement l'id de l'utilisateur qui essaye de créer le ticket, grâce à tout le système d'authentification Django déja intégré.
+
+**A présent lorsqu'un utilisateur créer un ticket, si il est connecté, alors il pourra le retrouver très facilement**
