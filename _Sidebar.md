@@ -8,3 +8,4 @@
 **Documentation déploiement**
 - [Dockerfile](https://github.com/Projet-Open-source-DEVOPS/HelpDesk/wiki/Impl%C3%A9mentation-du-dockerfile)
 - [Docker compose](https://github.com/Projet-Open-source-DEVOPS/HelpDesk/wiki/Impl%C3%A9mentation-du-docker%E2%80%90compose)
+- [Création des users et des groupes de permissions](https://github.com/Projet-Open-source-DEVOPS/HelpDesk/wiki/Cr%C3%A9ation-des-utilisateurs-et-des-groupes-de-permissions)
