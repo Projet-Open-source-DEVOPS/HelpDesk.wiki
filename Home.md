@@ -5,7 +5,7 @@ Ici vous retrouverez différente catégorie de documentations qui vous rediriger
 ## Documentation sur le déploiement
 Cette section concerne tout ce que nous avons fait pour automatiser le déploiement de l'application, allant des Dockerfile, Docker-compose jusqu'à l'intégration de script pour déployer une application avec des jeux de données, afin que vous puissez voir rapidement notre version du logiciel.
 
-## Documentation fonctionnel
+## [Documentation fonctionnelle](https://github.com/Projet-Open-source-DEVOPS/HelpDesk/wiki/Documentation-fonctionnelle)
 Cette section parlera de notre conception, de manière fonctionnel : Comment nous avons réfléchi aux fonctionnalités,notre approche sur la base de données etc
 
 ## [Documentation technique](https://github.com/Projet-Open-source-DEVOPS/HelpDesk/wiki/Documentation-Technique)
