@@ -1,6 +1,7 @@
 **Documentation fonctionnelle**
 - [Diagramme des cas d'utilisation](https://github.com/Projet-Open-source-DEVOPS/HelpDesk/wiki/Diagramme-de-cas-d'utilisation)
 - [Inscription en tant que client](https://github.com/Projet-Open-source-DEVOPS/HelpDesk/wiki/Inscription-en-tant-que-client)
+- [Client : Création et Consultation des tickets](https://github.com/Projet-Open-source-DEVOPS/HelpDesk/wiki/Client-:-Cr%C3%A9ation-et-Consultation-des-tickets)
 
 **Documentation Technique**
 - [Gestion des permissions et des groupes](https://github.com/Projet-Open-source-DEVOPS/HelpDesk/wiki/Permissions-et-Groupes-de-permissions)
