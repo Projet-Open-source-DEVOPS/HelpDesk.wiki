@@ -6,6 +6,7 @@
 **Documentation Technique**
 - [Gestion des permissions et des groupes](https://github.com/Projet-Open-source-DEVOPS/HelpDesk/wiki/Permissions-et-Groupes-de-permissions)
 - [Gestion des tickets : Provider et client](https://github.com/Projet-Open-source-DEVOPS/HelpDesk/wiki/Gestion-des-tickets-:-En-fonction-d'un-Client-et-d'un-Provider)
+- [Base de données : Article et Provider](https://github.com/Projet-Open-source-DEVOPS/HelpDesk/wiki/Base-de-donn%C3%A9es-:-Relation-entre-Article-et-Provider)
 
 **Documentation déploiement**
 - [Dockerfile](https://github.com/Projet-Open-source-DEVOPS/HelpDesk/wiki/Impl%C3%A9mentation-du-dockerfile)
