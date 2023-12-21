@@ -1,4 +1,7 @@
 # Modifications requises dans la base de données pour gérer la relation entre Article et Provider
+
+![image](https://github.com/Projet-Open-source-DEVOPS/HelpDesk/assets/23268707/16f4aa1b-7578-4eb7-a84e-eea40b91b74e)
+
 Pour permettre à un article d'être lié à un seul fournisseur (Provider) tout en autorisant plusieurs articles par fournisseur dans la base de données, voici comment procéder: 
 
 ## 1. Créer une clé étrangère dans le modèle Article
